@@ -3,7 +3,6 @@
 
 /* ---------------------------------------------------------------- tables */
 
-const _SANS = { u: 0x1d5a0, l: 0x1d5ba, d: 0x1d7e2 };
 const BOLD = { u: 0x1d5d4, l: 0x1d5ee, d: 0x1d7ec }; // Mathematical Sans-Serif Bold
 const ITALIC = { u: 0x1d608, l: 0x1d622, d: null }; // Mathematical Sans-Serif Italic
 const BOLD_ITALIC = { u: 0x1d63c, l: 0x1d656, d: null }; // Mathematical Sans-Serif Bold Italic
@@ -267,7 +266,7 @@ try {
   if (saved === "1") {
     previewOpen = true;
   }
-} catch (_) {
+} catch {
   /* storage unavailable */
 }
 
@@ -278,7 +277,7 @@ function setPreview(open) {
   pageEl.classList.toggle("has-preview", open);
   try {
     localStorage.setItem(PREVIEW_KEY, open ? "1" : "0");
-  } catch (_) {
+  } catch {
     /* storage unavailable */
   }
 }
@@ -325,7 +324,7 @@ function refresh() {
   saveTimer = setTimeout(() => {
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ html: editor.innerHTML }));
-    } catch (_) {
+    } catch {
       /* private mode / quota: the page still works */
     }
   }, 250);
@@ -336,7 +335,7 @@ function syncPressed() {
     let on = false;
     try {
       on = document.queryCommandState(btn.dataset.cmd);
-    } catch (_) {
+    } catch {
       /* no selection */
     }
     btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -365,7 +364,7 @@ async function copyPost() {
 
   try {
     await navigator.clipboard.writeText(text);
-  } catch (_) {
+  } catch {
     const scratch = document.createElement("textarea");
     scratch.value = text;
     scratch.setAttribute("readonly", "");
@@ -375,7 +374,7 @@ async function copyPost() {
     scratch.select();
     try {
       document.execCommand("copy");
-    } catch (_) {
+    } catch {
       /* ignore */
     }
     scratch.remove();
@@ -464,7 +463,9 @@ document.addEventListener("keydown", e => {
 });
 
 copyBtn.addEventListener("mousedown", e => e.preventDefault()); // keep a text selection alive
-copyBtn.addEventListener("click", copyPost);
+copyBtn.addEventListener("click", () => {
+  copyPost().catch(error => console.error(error));
+});
 
 /* --------------------------------------------------------- persistence */
 
@@ -476,7 +477,7 @@ try {
       editor.innerHTML = draft.html;
     }
   }
-} catch (_) {
+} catch {
   /* corrupt or unavailable storage */
 }
 
