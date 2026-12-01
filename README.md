@@ -55,4 +55,6 @@ build settings live in the Cloudflare dashboard:
 `pnpm test` run in CI on every PR, with Zizmor auditing the workflow and read-only permissions; `main` is checked by
 Workers Builds itself. The "main branch" ruleset blocks deletion and force pushes and requires signed, linear history
 plus the "Audit workflows" and "Build and dry-run deploy" checks; PRs are squash-merged. Secret scanning with push
-protection covers secrets on push. Install the local hooks with `uvx --from prek==0.5.7 prek install`.
+protection covers secrets on push. Install the local hooks with `uvx --from prek==0.5.7 prek install`: `pre-commit`
+runs Zizmor, Gitleaks, and `oxfmt` (`--write` on staged files), while `pre-push` runs type-aware `oxlint`,
+`pnpm typecheck`, and `pnpm test:unit`.
