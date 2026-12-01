@@ -215,9 +215,9 @@ input[type="range"] {
   *,
   *::before,
   *::after {
-    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every animation */
+    /* reduced motion must override every animation */
     animation: none !important;
-    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    /* as above */
     transition: none !important;
   }
 }

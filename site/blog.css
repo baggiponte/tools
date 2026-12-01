@@ -67,7 +67,7 @@ a {
   border-radius: 4px;
 }
 [hidden] {
-  /* biome-ignore lint/complexity/noImportantStyles: `hidden` must win over any class that sets display */
+  /* `hidden` must win over any class that sets display */
   display: none !important;
 }
 .wrap {
