@@ -14,5 +14,5 @@
 
 - Run `pnpm lint`, `pnpm typecheck`, `pnpm test:unit` and `pnpm test` (after `pnpm build`) after changing code.
 - Write relative imports with their `.ts` extension; Node runs the build script and the unit tests without a bundler.
-- Fix lint errors rather than silencing them; a `biome-ignore` needs a reason that says why the rule doesn't apply.
+- Fix lint errors rather than silencing them; an `oxlint-disable` needs a reason that says why the rule doesn't apply.
 - Test behaviour, not the renderer restating itself: a test must be able to fail when the code is wrong.
