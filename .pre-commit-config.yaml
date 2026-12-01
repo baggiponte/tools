@@ -1,4 +1,3 @@
-# Run with prek (`uvx --from prek==0.5.7 prek install`); CI runs the zizmor hook too.
 minimum_prek_version: "0.5.7"
 default_install_hook_types: [pre-commit, pre-push]
 repos:
@@ -15,17 +14,15 @@ repos:
         stages: [pre-commit]
   - repo: local
     hooks:
-      # Formats staged files with the oxfmt in package.json (see .oxfmtrc.jsonc).
       - id: oxfmt
         name: oxfmt
         entry: pnpm exec oxfmt --write --no-error-on-unmatched-pattern
         language: system
         types_or: [javascript, ts, json, css, html, markdown, yaml]
         stages: [pre-commit]
-      # Runs full type-aware oxlint, typecheck, and unit tests before pushing.
-      - id: oxlint
-        name: oxlint
-        entry: pnpm exec oxlint --type-aware --deny-warnings
+      - id: lint
+        name: lint
+        entry: pnpm lint
         language: system
         pass_filenames: false
         always_run: true
