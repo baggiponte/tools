@@ -17,11 +17,14 @@ function collectErrors(page: Page): string[] {
   return errors;
 }
 
-test("the index links every tool, and each one loads without errors", async ({ page }) => {
+test("the index links every tool", async ({ page }) => {
   await page.goto(url("/"));
   const links = page.locator(".tool-list a");
   await expect(links).toHaveCount(tools.length);
-  for (const tool of tools) {
+});
+
+for (const tool of tools) {
+  test(`${tool.slug} loads from the index without errors`, async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto(url("/"));
     await page.getByRole("link", { name: tool.name }).click();
@@ -29,8 +32,8 @@ test("the index links every tool, and each one loads without errors", async ({ p
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${tool.name}.`);
     await expect(page.getByRole("link", { name: "tools" })).toHaveAttribute("aria-current", "page");
     expect(errors, tool.slug).toEqual([]);
-  }
-});
+  });
+}
 
 test("a tool's address without the slash redirects permanently", async ({ request }) => {
   const response = await request.get(url("/metronomo"), { maxRedirects: 0 });

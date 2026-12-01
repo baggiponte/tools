@@ -49,7 +49,7 @@ for (const k of ["top", "bottom"]) {
     state[k] = defaults[k];
   }
 }
-state.size = Math.min(84, Math.max(30, Number(state.size) || 68));
+state.size = Math.min(84, Math.max(30, state.size || 68));
 state.title = state.title.slice(0, 160);
 function buildOptions() {
   $("options").replaceChildren();
@@ -185,7 +185,7 @@ function render() {
   if (!ready) {
     return;
   }
-  let size = Number(state.size);
+  let size = state.size;
   let plan = layout(size);
   while (plan.total > 1390 && size > 4) {
     size -= 0.5;
@@ -217,7 +217,7 @@ function render() {
   ctx.shadowBlur = 0;
   ctx.shadowOffsetY = 0;
   canvas.setAttribute("aria-label", storyTexts().filter(Boolean).join(" "));
-  $("sizeValue").textContent = `${String(state.size)} px${size < Number(state.size) ? ` → ${size} px` : ""}`;
+  $("sizeValue").textContent = `${state.size} px${size < state.size ? ` → ${size} px` : ""}`;
 }
 function save() {
   clearTimeout(saveTimer);
@@ -275,8 +275,8 @@ $("reset").addEventListener("click", () => {
   save();
   $("status").textContent = "Esempio ripristinato.";
 });
-$("font").addEventListener("change", async event => {
-  const file = event.target.files[0];
+async function loadFont(input) {
+  const file = input.files[0];
   if (!file) {
     return;
   }
@@ -294,7 +294,10 @@ $("font").addEventListener("change", async event => {
   } catch {
     $("status").textContent = "Impossibile leggere questo font. Prova un file .ttf, .otf o .woff.";
   }
-  event.target.value = "";
+  input.value = "";
+}
+$("font").addEventListener("change", event => {
+  loadFont(event.target).catch(error => console.error(error));
 });
 $("resetFont").addEventListener("click", () => {
   fontFamily = "Story";

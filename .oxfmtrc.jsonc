@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "tabWidth": 2,
+  "useTabs": false,
+  "arrowParens": "avoid",
+  "proseWrap": "preserve",
+  "sortImports": true,
+  "ignorePatterns": [
+    "dist/**",
+    ".cloudflare/**",
+    ".wrangler/**",
+    "pnpm-lock.yaml",
+    "site/preferiresti/FONT-LICENSE.txt",
+  ],
+}

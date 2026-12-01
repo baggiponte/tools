@@ -51,7 +51,7 @@ build settings live in the Cloudflare dashboard:
 
 ## Checks
 
-`pnpm lint` (Biome, HTML included), `pnpm typecheck`, `pnpm test:unit`, the build with a Cloudflare dry-run, and
+`pnpm lint` (`oxlint` type-aware and `oxfmt`), `pnpm typecheck`, `pnpm test:unit`, the build with a Cloudflare dry-run, and
 `pnpm test` run in CI on every PR, with Zizmor auditing the workflow and read-only permissions; `main` is checked by
 Workers Builds itself. The "main branch" ruleset blocks deletion and force pushes and requires signed, linear history
 plus the "Audit workflows" and "Build and dry-run deploy" checks; PRs are squash-merged. Secret scanning with push

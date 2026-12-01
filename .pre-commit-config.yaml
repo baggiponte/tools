@@ -1,7 +1,7 @@
 # Run with prek (`uvx --from prek==0.5.7 prek install`); CI runs the zizmor hook too.
 repos:
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.31.1 # v1.31.1
+    rev: v1.32.0 # v1.32.0
     hooks:
       - id: zizmor
         args: [--no-progress, --persona, pedantic, --no-ignores]
@@ -11,9 +11,15 @@ repos:
       - id: gitleaks
   - repo: local
     hooks:
-      # Formats and lints the staged files Biome covers (see biome.jsonc) with the Biome in package.json.
-      - id: biome
-        name: biome check
-        entry: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true
+      # Lints staged JS/TS files with the type-aware oxlint in package.json (see .oxlintrc.json).
+      - id: oxlint
+        name: oxlint
+        entry: pnpm exec oxlint --type-aware --deny-warnings
         language: system
-        types_or: [javascript, ts, json, css, html]
+        types_or: [javascript, ts]
+      # Formats staged files with the oxfmt in package.json (see .oxfmtrc.jsonc).
+      - id: oxfmt
+        name: oxfmt
+        entry: pnpm exec oxfmt --write --no-error-on-unmatched-pattern
+        language: system
+        types_or: [javascript, ts, json, css, html, markdown, yaml]
